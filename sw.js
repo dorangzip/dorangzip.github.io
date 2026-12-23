@@ -1,6 +1,6 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = "dorang-pages-";
-const version = prefix + "937dd31e31531f175304";
+const version = prefix + "44b52b9f910f6d1a555e";
 const root = self.registration.scope;
 const files = [
   "index.html",
