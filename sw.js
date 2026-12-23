@@ -1,21 +1,25 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = "dorang-pages-";
-const version = prefix + "44b52b9f910f6d1a555e";
+const version = prefix + "0fce193ed5d53585edb3";
 const root = self.registration.scope;
-const files = [
-  "index.html",
-  "manifest.webmanifest",
-  "icon-180.png",
-  "icon-512.png",
-  "privacy.html",
-].map((p) => new URL(p, root).href);
+const assets = Object.entries({"icon-180.png":"sha256-YwlRacZ+g4pscgEFYw54UyoqNUay+z/Lb0D76AthHTU=","icon-512.png":"sha256-BDhW4pR0os6N3gRYzL+kGfvmFcIVxm5M2Hn/pQwU/7s=","index.html":"sha256-tzYm7u0HV7CYevBDo36vEi6QBJ9Qb5WQFcViSprsUbM=","manifest.webmanifest":"sha256-on2b3+oG+/NaJ7SChXO0dg+KoQHepPi65/uuVwyLYEM=","privacy.html":"sha256-iYPcfrccQ0izMtAZVOJUM590/8eUeCWvuc5uIUxkLMA="});
+const files = assets.map(([path]) => new URL(path, root).href);
+function assetRequest(url) {
+  return new Request(url, {
+    cache: "reload",
+    mode: "same-origin",
+    redirect: "error",
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    integrity: assets[files.indexOf(url)][1],
+  });
+}
+// 게시 도중 파일 버전이 섞이면 이전 앱을 그대로 사용한다.
 self.addEventListener("install", (event) =>
   event.waitUntil(
     caches
       .open(version)
-      .then((cache) =>
-        cache.addAll(files.map((url) => new Request(url, { cache: "reload" }))),
-      )
+      .then((cache) => cache.addAll(files.map(assetRequest)))
       .then(() => self.skipWaiting()),
   ),
 );
@@ -39,7 +43,7 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cached = await (await caches.open(version)).match(url.href);
       if (cached) return cached;
-      return fetch(url.href, { cache: "no-cache", redirect: "error" });
+      return fetch(assetRequest(url.href));
     })(),
   );
 });
