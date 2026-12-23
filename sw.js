@@ -1,8 +1,8 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = "dorang-pages-";
-const version = prefix + "0fce193ed5d53585edb3";
+const version = prefix + "a7b433260bbc1e3368cb";
 const root = self.registration.scope;
-const assets = Object.entries({"icon-180.png":"sha256-YwlRacZ+g4pscgEFYw54UyoqNUay+z/Lb0D76AthHTU=","icon-512.png":"sha256-BDhW4pR0os6N3gRYzL+kGfvmFcIVxm5M2Hn/pQwU/7s=","index.html":"sha256-tzYm7u0HV7CYevBDo36vEi6QBJ9Qb5WQFcViSprsUbM=","manifest.webmanifest":"sha256-on2b3+oG+/NaJ7SChXO0dg+KoQHepPi65/uuVwyLYEM=","privacy.html":"sha256-iYPcfrccQ0izMtAZVOJUM590/8eUeCWvuc5uIUxkLMA="});
+const assets = Object.entries({"icon-180.png":"sha256-s1j8Gjt+N1BRkDCMRjSYcAFgUCpN1+T7G51V5yixaa8=","icon-512.png":"sha256-BmMx6pyMWlIv+qvdGNFnViI9P61FJu81QtOJu4mdExE=","index.html":"sha256-jrLJzzG4Ic54SId7MdCnmSduQSxMUP93KQ6ue9Mxtt0=","manifest.webmanifest":"sha256-on2b3+oG+/NaJ7SChXO0dg+KoQHepPi65/uuVwyLYEM=","privacy.html":"sha256-mgR4Qyf+Uco1dDd0DRbKV+jaTQjp34uGopfDsYabtnw="});
 const files = assets.map(([path]) => new URL(path, root).href);
 function assetRequest(url) {
   return new Request(url, {
